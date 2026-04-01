@@ -1,0 +1,57 @@
+@model IEnumerable<Artwork>
+@{
+    ViewData["Title"] = "New Art";
+}
+
+<section class="bg-primary text-white py-24 overflow-hidden relative">
+    <div class="absolute right-0 top-0 w-1/4 h-full bg-secondary/5 -skew-x-12 transform translate-x-20"></div>
+    <div class="container mx-auto px-6 relative z-10">
+        <span class="text-xs uppercase tracking-[0.5em] text-secondary font-bold mb-4 block">Recent Arrivals</span>
+        <h1 class="text-5xl md:text-7xl font-artistic mb-6">The New Collection</h1>
+        <p class="text-gray-400 font-light max-w-2xl leading-relaxed">Explore the latest masterpieces added to our gallery this week. From contemporary paintings to avant-garde digital works.</p>
+    </div>
+</section>
+
+<section class="py-24 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+            @foreach (var artwork in Model)
+            {
+                <div class="group">
+                    <div class="relative overflow-hidden aspect-[4/5] mb-8 bg-background">
+                        <img src="@artwork.ImageUrl" alt="@artwork.Title" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+                        <div class="absolute top-6 left-6">
+                            <span class="bg-white text-primary px-4 py-2 text-[10px] uppercase tracking-widest font-bold shadow-xl">New Arrival</span>
+                        </div>
+                        <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <a asp-action="Details" asp-route-id="@artwork.Id" class="bg-white text-primary px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-secondary hover:text-white transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 shadow-2xl">Explore Work</a>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[10px] uppercase tracking-[0.3em] text-secondary font-bold">@artwork.Artist?.Name</p>
+                        <h3 class="text-2xl font-artistic text-primary group-hover:text-secondary transition-colors">@artwork.Title</h3>
+                        <p class="text-sm font-medium text-gray-400">@artwork.Price.ToString("C")</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-24 border-y border-highlight">
+                <p class="text-gray-400 italic">No new artworks added recently.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="py-24 bg-background">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl font-artistic mb-8">Stay Ahead of the Curve</h2>
+        <p class="text-gray-500 font-light max-w-xl mx-auto mb-12">Subscribe to our newsletter to receive weekly updates on new arrivals and exclusive artist interviews.</p>
+        <form class="max-w-md mx-auto flex gap-4">
+            <input type="email" placeholder="Your email address" class="flex-1 bg-white border-none px-6 py-4 text-sm focus:ring-1 focus:ring-secondary shadow-sm" />
+            <button type="submit" class="btn-primary text-white font-bold px-8 py-4 uppercase text-[10px] tracking-widest shadow-lg hover:bg-secondary hover:text-primary transition-all duration-300">Subscribe</button>
+        </form>
+    </div>
+</section>

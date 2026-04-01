@@ -1,0 +1,120 @@
+@model Artwork
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="py-24 bg-background min-h-screen">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-16 items-start">
+            <!-- Image Section -->
+            <div class="w-full lg:w-2/3 bg-white p-12 shadow-sm border border-highlight rounded-lg">
+                <div class="relative group cursor-zoom-in">
+                    <img src="@Model.ImageUrl" alt="@Model.Title" class="w-full h-auto object-contain max-h-[70vh] mx-auto shadow-2xl transition-transform duration-700 hover:scale-105" />
+                    <div class="absolute bottom-4 right-4 bg-white/80 backdrop-blur-sm p-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Section -->
+            <div class="w-full lg:w-1/3 space-y-12">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.4em] text-secondary font-bold mb-4 block">@Model.Category?.Name</span>
+                    <h1 class="text-5xl font-artistic mb-6 leading-tight">@Model.Title</h1>
+                    <div class="flex items-center space-x-4 group cursor-pointer border-b border-highlight pb-8 mb-8">
+                        <img src="@(Model.Artist?.ProfilePicture ?? "https://ui-avatars.com/api/?name=" + Model.Artist?.Name)" class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all duration-500" />
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest font-bold">Artist</p>
+                            <h4 class="text-lg font-artistic group-hover:text-secondary transition-colors">@Model.Artist?.Name</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex justify-between items-baseline">
+                        <h2 class="text-4xl font-bold tracking-tight">@Model.Price.ToString("C")</h2>
+                        @if (Model.IsAuction)
+                        {
+                            <span class="text-xs bg-secondary text-primary px-3 py-1 font-bold uppercase tracking-widest rounded-full shadow-sm">Auction</span>
+                        }
+                    </div>
+                    
+                    @if (Model.IsAuction)
+                    {
+                        <div class="bg-primary text-white p-8 rounded-lg shadow-xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-secondary/10 -rotate-45 translate-x-12 -translate-y-12"></div>
+                            <h4 class="text-xs uppercase tracking-[0.3em] font-bold text-secondary mb-4">Current Bid</h4>
+                            <div class="text-3xl font-artistic mb-6">@(Model.Bids?.OrderByDescending(b => b.BidAmount).FirstOrDefault()?.BidAmount.ToString("C") ?? Model.Price.ToString("C"))</div>
+                            
+                            <div class="mb-8 p-4 bg-white/5 border border-white/10 rounded-md">
+                                <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Ends in</p>
+                                <div class="text-xl font-medium text-white tracking-widest">
+                                    @(Model.AuctionEndDate.HasValue ? (Model.AuctionEndDate.Value - DateTime.Now).Days + "d " + (Model.AuctionEndDate.Value - DateTime.Now).Hours + "h" : "Ended")
+                                </div>
+                            </div>
+
+                            <form asp-action="PlaceBid" method="post" class="space-y-4">
+                                <input type="hidden" name="artworkId" value="@Model.Id" />
+                                <div class="relative">
+                                    <input type="number" name="bidAmount" step="0.01" min="@(Model.Bids != null && Model.Bids.Any() ? Model.Bids.Max(b => b.BidAmount) + 1 : Model.Price + 1)" placeholder="Enter bid amount" class="w-full bg-white/5 border-white/20 text-white px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500">$</span>
+                                </div>
+                                <button type="submit" class="w-full btn-gold text-primary font-bold py-4 uppercase text-xs tracking-[0.2em] shadow-lg hover:brightness-110 transition-all duration-300">
+                                    Place Bid
+                                </button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="space-y-4 pt-4">
+                            <a asp-controller="Checkout" asp-action="Index" asp-route-artworkId="@Model.Id" class="w-full bg-primary text-white font-bold py-5 uppercase text-xs tracking-[0.2em] hover:bg-secondary hover:text-primary transition-all duration-500 shadow-xl group flex items-center justify-center space-x-3">
+                                <span>Purchase Now</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </a>
+                            
+                            <form asp-action="ToggleFavorite" method="post">
+                                <input type="hidden" name="artworkId" value="@Model.Id" />
+                                <button type="submit" class="w-full border border-primary text-primary font-bold py-5 uppercase text-xs tracking-[0.2em] hover:bg-primary hover:text-white transition-all duration-500">
+                                    @(ViewBag.IsFavorite == true ? "Remove from Favorites" : "Add to Favorites")
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+
+                <div class="pt-12 border-t border-highlight space-y-8">
+                    <div>
+                        <h4 class="text-xs uppercase tracking-widest font-bold mb-4 text-primary">About this work</h4>
+                        <p class="text-gray-500 font-light leading-relaxed">@Model.Description</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-8 py-8 border-y border-highlight">
+                        <div>
+                            <h5 class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Technique</h5>
+                            <p class="text-sm">@(Model.Technique ?? "Not specified")</p>
+                        </div>
+                        <div>
+                            <h5 class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Dimensions</h5>
+                            <p class="text-sm">@(Model.Dimensions ?? "Not specified")</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-highlight/30 p-8 rounded-lg">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.040L3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622l-.382-3.016z" />
+                            </svg>
+                            <span class="text-xs uppercase tracking-widest font-bold">Authenticity Guaranteed</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 leading-relaxed uppercase tracking-wider">Includes a certificate of authenticity signed by the artist.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

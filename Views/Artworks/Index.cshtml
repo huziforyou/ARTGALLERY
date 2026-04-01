@@ -1,0 +1,120 @@
+@model GalleryViewModel
+@{
+    ViewData["Title"] = "Art in Sale";
+}
+
+<section class="bg-primary text-white py-16">
+    <div class="container mx-auto px-6">
+        <h1 class="text-4xl md:text-5xl font-artistic mb-4">Art in Sale</h1>
+        <p class="text-gray-400 font-light max-w-xl">Browse our collection of original paintings, sculptures, and digital art from artists around the globe.</p>
+    </div>
+</section>
+
+<section class="py-12 bg-white min-h-screen">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-1/4 space-y-10">
+                <form method="get" asp-action="Index">
+                    <div>
+                        <h4 class="text-xs uppercase tracking-widest font-bold mb-6 border-b border-highlight pb-2">Search</h4>
+                        <div class="relative">
+                            <input type="text" name="searchTerm" value="@Model.SearchTerm" placeholder="Artist or title..." class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" />
+                            <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-secondary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="text-xs uppercase tracking-widest font-bold mb-6 border-b border-highlight pb-2">Category</h4>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 cursor-pointer group">
+                                <input type="radio" name="categoryId" value="" @(Model.SelectedCategoryId == null ? "checked" : "") class="w-4 h-4 text-secondary focus:ring-secondary border-gray-300 rounded" onchange="this.form.submit()">
+                                <span class="text-sm text-gray-600 group-hover:text-primary transition-colors">All Categories</span>
+                            </label>
+                            @foreach (var category in Model.Categories)
+                            {
+                                <label class="flex items-center space-x-3 cursor-pointer group">
+                                    <input type="radio" name="categoryId" value="@category.Id" @(Model.SelectedCategoryId == category.Id ? "checked" : "") class="w-4 h-4 text-secondary focus:ring-secondary border-gray-300 rounded" onchange="this.form.submit()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary transition-colors">@category.Name</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="text-xs uppercase tracking-widest font-bold mb-6 border-b border-highlight pb-2">Price Range</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="number" name="minPrice" value="@Model.MinPrice" placeholder="Min" class="w-full bg-background border-none px-3 py-2 text-xs focus:ring-1 focus:ring-secondary" />
+                            <input type="number" name="maxPrice" value="@Model.MaxPrice" placeholder="Max" class="w-full bg-background border-none px-3 py-2 text-xs focus:ring-1 focus:ring-secondary" />
+                        </div>
+                        <button type="submit" class="w-full mt-4 bg-primary text-white py-2 text-xs uppercase tracking-widest hover:bg-secondary transition-colors">Apply</button>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="text-xs uppercase tracking-widest font-bold mb-6 border-b border-highlight pb-2">Sort By</h4>
+                        <select name="sortOrder" onchange="this.form.submit()" class="w-full bg-background border-none px-3 py-2 text-xs focus:ring-1 focus:ring-secondary">
+                            <option value="name_asc" selected="@(Model.SortOrder == "name_asc")">A-Z</option>
+                            <option value="price_asc" selected="@(Model.SortOrder == "price_asc")">Price: Low to High</option>
+                            <option value="price_desc" selected="@(Model.SortOrder == "price_desc")">Price: High to Low</option>
+                            <option value="newest" selected="@(Model.SortOrder == "newest")">Newest First</option>
+                        </select>
+                    </div>
+                </form>
+            </aside>
+
+            <!-- Artwork Grid -->
+            <div class="w-full lg:w-3/4">
+                <div class="flex justify-between items-center mb-8">
+                    <p class="text-sm text-gray-500">Showing <span class="text-primary font-bold">@Model.Artworks.Count</span> artworks</p>
+                </div>
+
+                @if (!Model.Artworks.Any())
+                {
+                    <div class="py-20 text-center border-2 border-dashed border-highlight rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 9.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="text-gray-400">No artworks found matching your criteria.</p>
+                        <a asp-action="Index" class="text-secondary text-sm font-bold mt-4 inline-block hover:underline">Clear all filters</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">
+                        @foreach (var artwork in Model.Artworks)
+                        {
+                            <div class="group card-premium">
+                                <div class="relative overflow-hidden aspect-square">
+                                    <img src="@artwork.ImageUrl" alt="@artwork.Title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                    @if (artwork.IsAuction)
+                                    {
+                                        <div class="absolute top-4 right-4 bg-secondary text-primary px-3 py-1 text-[10px] uppercase font-bold tracking-widest shadow-lg">Auction</div>
+                                    }
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                                        <a asp-action="Details" asp-route-id="@artwork.Id" class="bg-white text-primary px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-secondary hover:text-white transition-colors">View Details</a>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1">@artwork.Artist?.Name</p>
+                                    <h3 class="text-lg font-artistic mb-2 group-hover:text-secondary transition-colors truncate">@artwork.Title</h3>
+                                    <div class="flex justify-between items-center mt-4">
+                                        <span class="text-md font-bold text-primary">@artwork.Price.ToString("C")</span>
+                                        <button class="text-gray-400 hover:text-secondary transition-colors">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

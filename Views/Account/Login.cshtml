@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="min-h-[80vh] flex items-center justify-center py-20 bg-background">
+    <div class="w-full max-w-md bg-white p-12 shadow-2xl border border-highlight rounded-lg">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-artistic mb-2">Welcome Back</h1>
+            <p class="text-xs uppercase tracking-widest text-gray-400">Sign in to your gallery account</p>
+        </div>
+
+        <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" class="space-y-6">
+            <div asp-validation-summary="ModelOnly" class="text-red-500 text-xs mb-4"></div>
+            
+            <div class="space-y-2">
+                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Email Address</label>
+                <input type="email" name="email" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Password</label>
+                    <a href="#" class="text-[10px] uppercase tracking-widest text-secondary hover:underline">Forgot?</a>
+                </div>
+                <input type="password" name="password" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <input type="checkbox" id="remember" class="w-4 h-4 text-secondary focus:ring-secondary border-gray-300 rounded">
+                <label for="remember" class="text-xs text-gray-500">Keep me signed in</label>
+            </div>
+
+            <button type="submit" class="w-full btn-primary text-white font-bold py-4 uppercase text-xs tracking-[0.2em] shadow-lg hover:bg-secondary hover:text-primary transition-all duration-300">
+                Sign In
+            </button>
+        </form>
+
+        <div class="mt-12 pt-8 border-t border-highlight text-center">
+            <p class="text-xs text-gray-400 uppercase tracking-widest">New to Art Gallery?</p>
+            <a asp-action="Register" class="text-sm font-bold mt-4 inline-block hover:text-secondary transition-colors">Create an account</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,76 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<section class="py-24 bg-background min-h-screen">
+    <div class="container mx-auto px-6">
+        <h1 class="text-4xl font-artistic mb-12">Order History</h1>
+
+        @if (!Model.Any())
+        {
+            <div class="py-20 text-center border-2 border-dashed border-highlight rounded-lg bg-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <p class="text-gray-400">You haven't made any purchases yet.</p>
+                <a asp-controller="Artworks" asp-action="Index" class="text-secondary text-sm font-bold mt-4 inline-block hover:underline">Start Exploring</a>
+            </div>
+        }
+        else
+        {
+            <div class="space-y-8">
+                @foreach (var order in Model)
+                {
+                    <div class="bg-white p-12 shadow-sm border border-highlight rounded-lg flex flex-col md:flex-row justify-between items-start gap-12 group hover:shadow-xl transition-all duration-500">
+                        <div class="flex-1 space-y-8">
+                            <div class="flex items-center justify-between border-b border-highlight pb-6">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-8 space-y-2 sm:space-y-0">
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1">Order Date</span>
+                                        <span class="text-sm font-medium">@order.OrderDate.ToString("MMMM dd, yyyy")</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1">Order ID</span>
+                                        <span class="text-sm font-medium">#@order.Id</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1">Status</span>
+                                        <span class="text-[10px] px-2 py-1 uppercase tracking-widest font-bold bg-secondary/10 text-secondary w-fit rounded shadow-sm">@order.Status</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end">
+                                    <span class="text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1">Total Amount</span>
+                                    <span class="text-2xl font-artistic text-primary">@order.TotalAmount.ToString("C")</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                @foreach (var detail in order.OrderDetails)
+                                {
+                                    <div class="flex items-center space-x-6 bg-background/50 p-6 rounded-md hover:bg-background transition-colors">
+                                        <img src="@detail.Artwork?.ImageUrl" class="w-20 h-20 object-cover rounded shadow-sm border border-white" />
+                                        <div>
+                                            <h4 class="text-md font-bold text-primary">@detail.Artwork?.Title</h4>
+                                            <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Artist ID: @detail.Artwork?.ArtistId</p>
+                                            <p class="text-sm font-bold text-secondary">@detail.UnitPrice.ToString("C")</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="w-full md:w-64 space-y-4">
+                            <button class="w-full btn-primary text-white font-bold py-4 uppercase text-[10px] tracking-widest shadow-lg hover:bg-secondary hover:text-primary transition-all duration-300">
+                                Download Invoice
+                            </button>
+                            <a asp-controller="Artworks" asp-action="Index" class="w-full border border-primary text-primary text-center block font-bold py-4 uppercase text-[10px] tracking-widest hover:bg-primary hover:text-white transition-all duration-500">
+                                Buy Again
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

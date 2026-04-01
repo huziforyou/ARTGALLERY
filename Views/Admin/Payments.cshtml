@@ -1,0 +1,76 @@
+@model IEnumerable<Payment>
+@{
+    ViewData["Title"] = "Manage Payments";
+}
+
+<div class="flex h-screen bg-gray-50">
+    <!-- Admin Sidebar -->
+    <aside class="w-64 bg-primary text-white p-8">
+        <h2 class="text-secondary font-artistic text-2xl tracking-widest mb-12 uppercase">Gallery Admin</h2>
+        <nav class="space-y-6">
+            <a asp-action="Dashboard" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Dashboard</a>
+            <a asp-action="Artworks" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Manage Artworks</a>
+            <a asp-action="Artists" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Manage Artists</a>
+            <a asp-action="Customers" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Customers</a>
+            <a asp-action="Orders" class="block text-xs uppercase tracking-[0.2em] font-bold text-secondary border-b border-secondary pb-2">Orders & Payments</a>
+            <a asp-controller="Account" asp-action="Logout" class="block text-xs uppercase tracking-[0.2em] font-medium text-red-400 hover:text-red-300 transition-colors pt-12">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-12">
+        <div class="flex justify-between items-center mb-12">
+            <h1 class="text-4xl font-artistic">Manage Payments</h1>
+            <div class="flex space-x-4">
+                <a asp-action="Orders" class="text-xs uppercase tracking-widest font-bold text-gray-400 hover:text-primary transition-colors pb-1">Orders</a>
+                <a asp-action="Payments" class="text-xs uppercase tracking-widest font-bold border-b-2 border-secondary pb-1 text-primary">Payments</a>
+            </div>
+        </div>
+
+        <div class="bg-white shadow-sm border border-highlight rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-gray-50 text-[10px] uppercase tracking-widest font-bold text-gray-400">
+                            <th class="px-8 py-6">Transaction ID</th>
+                            <th class="px-8 py-6">Order ID</th>
+                            <th class="px-8 py-6">Customer</th>
+                            <th class="px-8 py-6">Date</th>
+                            <th class="px-8 py-6">Method</th>
+                            <th class="px-8 py-6">Amount</th>
+                            <th class="px-8 py-6">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-highlight">
+                        @foreach (var payment in Model)
+                        {
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-8 py-6 text-sm font-bold text-primary">@payment.TransactionId</td>
+                                <td class="px-8 py-6 text-sm text-gray-600">#@payment.OrderId</td>
+                                <td class="px-8 py-6">
+                                    <div class="text-sm font-medium text-primary">@payment.Order?.Customer?.FullName</div>
+                                    <div class="text-[10px] text-gray-400 uppercase tracking-widest">@payment.Order?.Customer?.Email</div>
+                                </td>
+                                <td class="px-8 py-6 text-sm text-gray-600">@payment.PaymentDate.ToString("MMM dd, yyyy HH:mm")</td>
+                                <td class="px-8 py-6 text-sm text-gray-600">@payment.PaymentMethod</td>
+                                <td class="px-8 py-6 text-sm font-bold text-secondary">@payment.Amount.ToString("C")</td>
+                                <td class="px-8 py-6">
+                                    <span class="text-[10px] px-3 py-1 uppercase tracking-widest font-bold 
+                                        @(payment.Status == "Completed" ? "bg-green-50 text-green-600" : "bg-red-50 text-red-600")">
+                                        @payment.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="px-8 py-12 text-center text-gray-400 text-sm italic">No payment records found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>

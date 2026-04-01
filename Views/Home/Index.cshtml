@@ -1,0 +1,147 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Fine Art Marketplace";
+}
+
+<!-- Hero Banner -->
+<section class="relative min-h-[90vh] flex items-center overflow-hidden py-24 md:py-0">
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover grayscale brightness-[0.4]" alt="Hero background" />
+    </div>
+    <div class="container mx-auto px-6 relative z-10 text-white">
+        <div class="max-w-2xl">
+            <span class="text-secondary uppercase tracking-[0.3em] text-xs font-semibold mb-4 block">Curated Excellence</span>
+            <h1 class="text-6xl md:text-8xl font-artistic mb-8 leading-tight">Elevate Your Space with Fine Art.</h1>
+            <p class="text-lg text-gray-300 mb-10 font-light leading-relaxed">
+                Discover a curated collection of contemporary masterpieces from emerging and established artists worldwide.
+            </p>
+            <div class="flex space-x-6">
+                <a asp-controller="Artworks" asp-action="Index" class="btn-gold text-primary font-bold px-10 py-4 uppercase text-xs tracking-widest hover:bg-white transition-all duration-500">
+                    Explore Collection
+                </a>
+                <a asp-controller="Home" asp-action="About" class="border border-white text-white px-10 py-4 uppercase text-xs tracking-widest hover:bg-white hover:text-primary transition-all duration-500">
+                    Our Story
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Artworks Section -->
+<section class="py-24 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <h2 class="text-4xl font-artistic mb-2">Featured Artworks</h2>
+                <div class="w-20 h-1 bg-secondary"></div>
+            </div>
+            <a asp-controller="Artworks" asp-action="Index" class="text-xs uppercase tracking-widest border-b border-primary pb-1 hover:text-secondary hover:border-secondary transition-colors">View All</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            @foreach (var artwork in Model.FeaturedArtworks)
+            {
+                <div class="group card-premium">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="@artwork.ImageUrl" alt="@artwork.Title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center space-x-4">
+                            <a asp-controller="Artworks" asp-action="Details" asp-route-id="@artwork.Id" class="bg-white text-primary p-3 rounded-full hover:bg-secondary hover:text-white transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </a>
+                            <button class="bg-white text-primary p-3 rounded-full hover:bg-secondary hover:text-white transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] uppercase tracking-widest text-gray-400 mb-2 block">@artwork.Artist?.Name</span>
+                        <h3 class="text-lg font-artistic mb-2 group-hover:text-secondary transition-colors">@artwork.Title</h3>
+                        <div class="flex justify-between items-center">
+                            <p class="text-sm font-medium">@artwork.Price.ToString("C")</p>
+                            @if (artwork.IsAuction)
+                            {
+                                <span class="text-[10px] bg-secondary/10 text-secondary px-2 py-1 uppercase tracking-tighter">Auction</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Latest Collection Section -->
+<section class="py-24 bg-background">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-artistic mb-4">Latest Additions</h2>
+            <p class="text-gray-500 font-light max-w-xl mx-auto">Discover the newest works from our global community of artists.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            @foreach (var artwork in Model.LatestArtworks)
+            {
+                <div class="group relative overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="@artwork.ImageUrl" alt="@artwork.Title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-md font-medium mb-1 truncate">@artwork.Title</h4>
+                        <p class="text-xs text-gray-400 mb-4">@artwork.Artist?.Name</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold">@artwork.Price.ToString("C")</span>
+                            <a asp-controller="Artworks" asp-action="Details" asp-route-id="@artwork.Id" class="text-xs uppercase tracking-widest font-bold border-b border-transparent hover:border-secondary hover:text-secondary transition-all">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Artist Spotlight -->
+<section class="py-24 bg-primary text-white overflow-hidden relative shadow-2xl">
+    <div class="absolute right-0 top-0 w-1/3 h-full bg-secondary/10 skew-x-12 transform translate-x-20"></div>
+    <div class="container mx-auto px-6 relative z-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="w-full md:w-1/2">
+                <h2 class="text-4xl font-artistic mb-8 text-secondary">Artist Spotlight</h2>
+                <div class="space-y-8">
+                    @foreach (var artist in Model.ArtistSpotlight)
+                    {
+                        <div class="flex items-center space-x-6 group cursor-pointer">
+                            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-secondary/50 group-hover:border-secondary transition-colors">
+                                <img src="@(artist.ProfilePicture ?? "https://ui-avatars.com/api/?name=" + artist.Name)" class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-artistic group-hover:text-secondary transition-colors">@artist.Name</h4>
+                                <p class="text-sm text-gray-400 font-light">@artist.Nationality</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <a href="#" class="mt-12 inline-block border-b-2 border-secondary pb-2 text-sm uppercase tracking-widest hover:text-secondary transition-colors">Meet all artists</a>
+            </div>
+            <div class="w-full md:w-1/2 relative">
+                <div class="relative aspect-[4/5] w-full max-w-md mx-auto">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale" />
+                    <div class="absolute -bottom-8 -left-8 w-64 h-64 bg-secondary/20 -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter / CTA Separator -->
+<section class="py-20 bg-white border-y border-highlight">
+    <div class="container mx-auto px-6 text-center">
+        <h3 class="text-2xl font-artistic mb-6 text-primary italic">"Art is the only way to run away without leaving home."</h3>
+        <p class="text-[10px] uppercase tracking-[0.4em] text-gray-400 font-bold mb-8">— TWYLA THARP</p>
+        <div class="w-16 h-0.5 bg-secondary mx-auto"></div>
+    </div>
+</section>

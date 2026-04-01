@@ -1,0 +1,140 @@
+@model Artwork
+@{
+    ViewData["Title"] = "Edit Artwork";
+}
+
+<div class="flex h-screen bg-gray-50">
+    <!-- Admin Sidebar -->
+    <aside class="w-64 bg-primary text-white p-8">
+        <h2 class="text-secondary font-artistic text-2xl tracking-widest mb-12 uppercase">Gallery Admin</h2>
+        <nav class="space-y-6">
+            <a asp-action="Dashboard" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Dashboard</a>
+            <a asp-action="Artworks" class="block text-xs uppercase tracking-[0.2em] font-bold text-secondary border-b border-secondary pb-2">Manage Artworks</a>
+            <a asp-action="Artists" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Manage Artists</a>
+            <a asp-action="Customers" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Customers</a>
+            <a asp-action="Orders" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Orders & Payments</a>
+            <a asp-controller="Account" asp-action="Logout" class="block text-xs uppercase tracking-[0.2em] font-medium text-red-400 hover:text-red-300 transition-colors pt-12">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-12">
+        <div class="flex justify-between items-center mb-12">
+            <h1 class="text-4xl font-artistic">Edit Artwork</h1>
+            <a asp-action="Artworks" class="text-xs uppercase tracking-widest text-gray-400 hover:text-primary transition-colors border-b border-highlight pb-1">Back to List</a>
+        </div>
+
+        <div class="max-w-4xl bg-white shadow-2xl border border-highlight rounded-lg p-12">
+            <form asp-action="EditArtwork" method="post" enctype="multipart/form-data" class="space-y-12">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="CreatedDate" />
+                <div asp-validation-summary="ModelOnly" class="text-red-500 text-xs mb-8"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Artwork Title</label>
+                            <input asp-for="Title" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+                            <span asp-validation-for="Title" class="text-red-500 text-[10px]"></span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Artist</label>
+                            <select asp-for="ArtistId" asp-items="ViewBag.ArtistId" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all"></select>
+                            <span asp-validation-for="ArtistId" class="text-red-500 text-[10px]"></span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Category</label>
+                            <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all"></select>
+                            <span asp-validation-for="CategoryId" class="text-red-500 text-[10px]"></span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Technique</label>
+                                <input asp-for="Technique" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" />
+                                <span asp-validation-for="Technique" class="text-red-500 text-[10px]"></span>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Dimensions</label>
+                                <input asp-for="Dimensions" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" />
+                                <span asp-validation-for="Dimensions" class="text-red-500 text-[10px]"></span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Price</label>
+                                <div class="relative">
+                                    <input asp-for="Price" type="number" step="0.01" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs">$</span>
+                                </div>
+                                <span asp-validation-for="Price" class="text-red-500 text-[10px]"></span>
+                            </div>
+                            <div class="flex items-end pb-3 space-x-3">
+                                <input asp-for="IsAuction" class="w-4 h-4 text-secondary focus:ring-secondary border-gray-300 rounded" />
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Is Auction?</label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2" id="auction-end-container" style="display: @(Model?.IsAuction == true ? "block" : "none")">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Auction End Date</label>
+                            <input asp-for="AuctionEndDate" type="datetime-local" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="p-6 bg-gray-50 border-2 border-dashed border-highlight rounded-lg space-y-4">
+                            @if (Model != null && !string.IsNullOrEmpty(Model.ImageUrl))
+                            {
+                                <div class="space-y-2">
+                                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Current Image</label>
+                                    <img src="@Model.ImageUrl" class="w-32 h-32 object-cover rounded shadow-sm border border-highlight" />
+                                </div>
+                            }
+                            
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Upload New Image (Local)</label>
+                                <input type="file" name="imageFile" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-bold file:uppercase file:tracking-widest file:bg-primary file:text-white hover:file:bg-secondary hover:file:text-primary transition-all cursor-pointer" />
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="h-px bg-highlight flex-1"></div>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">OR</span>
+                                <div class="h-px bg-highlight flex-1"></div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Image URL (Web)</label>
+                                <input asp-for="ImageUrl" class="w-full bg-white border border-highlight px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" />
+                                <span asp-validation-for="ImageUrl" class="text-red-500 text-[10px]"></span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Description</label>
+                            <textarea asp-for="Description" rows="8" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all"></textarea>
+                            <span asp-validation-for="Description" class="text-red-500 text-[10px]"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-12 border-t border-highlight flex justify-end space-x-6">
+                    <a asp-action="Artworks" class="text-xs uppercase tracking-widest text-gray-400 hover:text-primary transition-colors py-4">Cancel</a>
+                    <button type="submit" class="bg-primary text-white px-12 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-secondary hover:text-primary transition-all duration-300 shadow-xl">
+                        Update Artwork
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelector('input[name="IsAuction"]').addEventListener('change', function(e) {
+            document.getElementById('auction-end-container').style.display = e.target.checked ? 'block' : 'none';
+        });
+    </script>
+}

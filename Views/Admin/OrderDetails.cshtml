@@ -1,0 +1,132 @@
+@model Order
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="flex h-screen bg-gray-50">
+    <!-- Admin Sidebar -->
+    <aside class="w-64 bg-primary text-white p-8">
+        <h2 class="text-secondary font-artistic text-2xl tracking-widest mb-12 uppercase">Gallery Admin</h2>
+        <nav class="space-y-6">
+            <a asp-action="Dashboard" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Dashboard</a>
+            <a asp-action="Artworks" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Manage Artworks</a>
+            <a asp-action="Artists" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Manage Artists</a>
+            <a asp-action="Customers" class="block text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white transition-colors">Customers</a>
+            <a asp-action="Orders" class="block text-xs uppercase tracking-[0.2em] font-bold text-secondary border-b border-secondary pb-2">Orders & Payments</a>
+            <a asp-controller="Account" asp-action="Logout" class="block text-xs uppercase tracking-[0.2em] font-medium text-red-400 hover:text-red-300 transition-colors pt-12">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-12">
+        <div class="flex justify-between items-center mb-12">
+            <h1 class="text-4xl font-artistic">Order Details #@Model.Id</h1>
+            <a asp-action="Orders" class="text-xs uppercase tracking-widest text-gray-400 hover:text-primary transition-colors border-b border-highlight pb-1">Back to Orders</a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Left Side: Items & Info -->
+            <div class="lg:col-span-2 space-y-12">
+                <div class="bg-white shadow-sm border border-highlight rounded-lg p-8">
+                    <h3 class="text-sm uppercase tracking-widest font-bold text-primary mb-8 border-b border-highlight pb-4">Order Items</h3>
+                    <div class="space-y-6">
+                        @foreach (var detail in Model.OrderDetails)
+                        {
+                            <div class="flex items-center space-x-6 bg-background/50 p-6 rounded-md">
+                                <img src="@detail.Artwork?.ImageUrl" class="w-20 h-20 object-cover rounded shadow-sm border border-white" />
+                                <div class="flex-1">
+                                    <h4 class="text-md font-bold text-primary">@detail.Artwork?.Title</h4>
+                                    <p class="text-[10px] uppercase tracking-widest text-gray-400">Artwork ID: @detail.ArtworkId</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-primary">@detail.UnitPrice.ToString("C")</p>
+                                    <p class="text-xs text-gray-400">Qty: @detail.Quantity</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-highlight flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest font-bold text-gray-400">Total Order Value</span>
+                        <span class="text-2xl font-artistic text-primary">@Model.TotalAmount.ToString("C")</span>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-sm border border-highlight rounded-lg p-8">
+                    <h3 class="text-sm uppercase tracking-widest font-bold text-primary mb-8 border-b border-highlight pb-4">Shipping Address</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed italic">
+                        @Model.ShippingAddress
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Side: Status & Customer -->
+            <div class="space-y-12">
+                <div class="bg-primary text-white p-12 shadow-2xl rounded-lg">
+                    <h3 class="text-xs uppercase tracking-widest font-bold text-secondary mb-8 border-b border-secondary/20 pb-4">Order Status</h3>
+                    <form asp-action="UpdateOrderStatus" method="post" class="space-y-8">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Update Workflow</label>
+                            <select name="status" class="w-full bg-white/5 border-white/10 text-white px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all">
+                                <option value="Pending" selected="@(Model.Status == "Pending")">Pending</option>
+                                <option value="Paid" selected="@(Model.Status == "Paid")">Paid</option>
+                                <option value="Shipped" selected="@(Model.Status == "Shipped")">Shipped</option>
+                                <option value="Delivered" selected="@(Model.Status == "Delivered")">Delivered</option>
+                                <option value="Cancelled" selected="@(Model.Status == "Cancelled")">Cancelled</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full btn-gold text-primary font-bold py-4 uppercase text-[10px] tracking-widest shadow-lg hover:brightness-110 transition-all duration-300">
+                            Update Status
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white shadow-sm border border-highlight rounded-lg p-8">
+                    <h3 class="text-sm uppercase tracking-widest font-bold text-primary mb-8 border-b border-highlight pb-4">Customer Details</h3>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <img src="@(Model.Customer?.ProfilePicture ?? "https://ui-avatars.com/api/?name=" + Model.Customer?.FullName)" class="w-12 h-12 rounded-full grayscale shadow-sm" />
+                        <div>
+                            <h4 class="text-md font-bold text-primary">@Model.Customer?.FullName</h4>
+                            <p class="text-[10px] text-gray-400 uppercase tracking-widest">Customer ID: @Model.CustomerId</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Email</span>
+                            <span class="text-xs font-medium">@Model.Customer?.Email</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Phone</span>
+                            <span class="text-xs font-medium">@Model.Customer?.Phone</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-sm border border-highlight rounded-lg p-8">
+                    <h3 class="text-sm uppercase tracking-widest font-bold text-primary mb-8 border-b border-highlight pb-4">Payment Information</h3>
+                    @if (Model.Payment != null)
+                    {
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Method</span>
+                                <span class="text-xs font-medium">@Model.Payment.PaymentMethod</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400">TXN ID</span>
+                                <span class="text-xs font-medium text-secondary font-bold">@Model.Payment.TransactionId</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Date</span>
+                                <span class="text-xs font-medium">@Model.Payment.PaymentDate.ToString("MMM dd, yyyy")</span>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-xs text-gray-400 italic">No payment record found for this order.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

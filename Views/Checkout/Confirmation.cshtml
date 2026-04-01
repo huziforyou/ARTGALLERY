@@ -1,0 +1,43 @@
+@model Order
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<section class="py-24 bg-background min-h-screen flex items-center justify-center">
+    <div class="max-w-2xl w-full bg-white p-12 shadow-2xl border border-highlight rounded-lg text-center">
+        <div class="mb-12 flex justify-center">
+            <div class="w-24 h-24 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="text-4xl font-artistic mb-4">Payment Successful</h1>
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-12">Thank you for your purchase. Your order is confirmed.</p>
+
+        <div class="bg-background p-8 rounded-lg text-left space-y-4 mb-12">
+            <div class="flex justify-between items-center border-b border-highlight pb-4 mb-4">
+                <span class="text-xs uppercase tracking-widest text-gray-400 font-bold">Order ID</span>
+                <span class="text-sm font-bold">#@Model.Id</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-highlight pb-4 mb-4">
+                <span class="text-xs uppercase tracking-widest text-gray-400 font-bold">Transaction ID</span>
+                <span class="text-sm font-bold">@Model.Payment?.TransactionId</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-xs uppercase tracking-widest text-gray-400 font-bold">Amount Paid</span>
+                <span class="text-xl font-artistic text-secondary">@Model.TotalAmount.ToString("C")</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <a asp-action="OrderHistory" class="btn-primary text-white font-bold px-8 py-4 uppercase text-xs tracking-widest hover:bg-secondary hover:text-primary transition-all duration-300">
+                View Order History
+            </a>
+            <a asp-controller="Home" asp-action="Index" class="border border-primary text-primary font-bold px-8 py-4 uppercase text-xs tracking-widest hover:bg-primary hover:text-white transition-all duration-500">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,63 @@
+@model Customer
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="min-h-[90vh] flex items-center justify-center py-24 bg-background">
+    <div class="w-full max-w-xl bg-white p-12 shadow-2xl border border-highlight rounded-lg">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-artistic mb-4">Join Our Community</h1>
+            <p class="text-xs uppercase tracking-[0.3em] text-gray-400">Discover and collect unique art</p>
+        </div>
+
+        <form asp-action="Register" method="post" class="space-y-8">
+            <div asp-validation-summary="ModelOnly" class="text-red-500 text-xs mb-4"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Full Name</label>
+                    <input asp-for="FullName" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+                    <span asp-validation-for="FullName" class="text-red-500 text-[10px]"></span>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Email Address</label>
+                    <input asp-for="Email" type="email" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+                    <span asp-validation-for="Email" class="text-red-500 text-[10px]"></span>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Password</label>
+                    <input asp-for="Password" type="password" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" required />
+                    <span asp-validation-for="Password" class="text-red-500 text-[10px]"></span>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Phone (Optional)</label>
+                    <input asp-for="Phone" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all" />
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Shipping Address</label>
+                <textarea asp-for="Address" rows="3" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary transition-all"></textarea>
+            </div>
+
+            <div class="flex items-start space-x-3">
+                <input type="checkbox" id="terms" required class="w-4 h-4 mt-1 text-secondary focus:ring-secondary border-gray-300 rounded">
+                <label for="terms" class="text-[11px] text-gray-500 leading-relaxed uppercase tracking-widest">
+                    I agree to the <a href="#" class="text-secondary hover:underline">Terms of Service</a> and <a href="#" class="text-secondary hover:underline">Privacy Policy</a>.
+                </label>
+            </div>
+
+            <button type="submit" class="w-full btn-primary text-white font-bold py-5 uppercase text-xs tracking-[0.2em] shadow-lg hover:bg-secondary hover:text-primary transition-all duration-300">
+                Create Account
+            </button>
+        </form>
+
+        <div class="mt-12 pt-8 border-t border-highlight text-center">
+            <p class="text-xs text-gray-400 uppercase tracking-widest">Already have an account?</p>
+            <a asp-action="Login" class="text-sm font-bold mt-4 inline-block hover:text-secondary transition-colors">Sign in here</a>
+        </div>
+    </div>
+</section>

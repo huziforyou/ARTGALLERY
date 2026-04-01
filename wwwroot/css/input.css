@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1A1A1A;
+  --color-secondary: #C9A227;
+  --color-background: #F5F5F5;
+  --color-highlight: #EAEAEA;
+  
+  --font-artistic: "Playfair Display", serif;
+  --font-premium: "Montserrat", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-premium);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-artistic);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2 transition-all duration-300;
+  }
+  .btn-primary:hover {
+    background-color: rgba(26, 26, 26, 0.9);
+  }
+  
+  .btn-gold {
+    @apply bg-secondary text-white px-6 py-2 transition-all duration-300;
+  }
+  .btn-gold:hover {
+    filter: brightness(110%);
+  }
+  
+  .card-premium {
+    @apply bg-white shadow-sm border border-highlight overflow-hidden transition-transform duration-500;
+  }
+  .card-premium:hover {
+    transform: scale(1.02);
+  }
+}

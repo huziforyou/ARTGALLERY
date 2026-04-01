@@ -1,0 +1,156 @@
+@using ArtGallery.Controllers
+@model ArtGallery.Controllers.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="flex h-screen bg-gray-50">
+    <!-- Admin Sidebar -->
+    <aside class="w-72 bg-primary text-white p-8 flex flex-col shadow-2xl z-10">
+        <div class="mb-12">
+            <h2 class="text-secondary font-artistic text-2xl tracking-[0.2em] uppercase">Gallery</h2>
+            <p class="text-[10px] text-gray-400 uppercase tracking-[0.3em] mt-1">Administration</p>
+        </div>
+        
+        <nav class="space-y-1 flex-1">
+            <a asp-action="Dashboard" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-bold text-secondary bg-white/5 rounded-lg border-l-2 border-secondary transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            
+            <a asp-action="Artworks" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Artworks</span>
+            </a>
+            
+            <a asp-action="Artists" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span>Artists</span>
+            </a>
+            
+            <a asp-action="Customers" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span>Customers</span>
+            </a>
+            
+            <a asp-action="Orders" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>Orders</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-8 border-t border-white/10">
+            <a asp-controller="Account" asp-action="Logout" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-red-400 hover:text-red-300 hover:bg-red-500/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-red-500/50 group-hover:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-12">
+        <div class="flex justify-between items-center mb-12">
+            <h1 class="text-4xl font-artistic">System Overview</h1>
+            <div class="text-xs uppercase tracking-widest text-gray-400 font-bold">@DateTime.Now.ToString("MMMM dd, yyyy")</div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
+            <div class="bg-white p-8 shadow-sm border border-highlight rounded-lg group hover:border-secondary transition-all">
+                <p class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-4">Total Artworks</p>
+                <div class="text-4xl font-artistic text-primary group-hover:text-secondary transition-colors">@Model.TotalArtworks</div>
+            </div>
+            <div class="bg-white p-8 shadow-sm border border-highlight rounded-lg group hover:border-secondary transition-all">
+                <p class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-4">Active Artists</p>
+                <div class="text-4xl font-artistic text-primary group-hover:text-secondary transition-colors">@Model.TotalArtists</div>
+            </div>
+            <div class="bg-white p-8 shadow-sm border border-highlight rounded-lg group hover:border-secondary transition-all">
+                <p class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-4">Total Customers</p>
+                <div class="text-4xl font-artistic text-primary group-hover:text-secondary transition-colors">@Model.TotalCustomers</div>
+            </div>
+            <div class="bg-white p-8 shadow-sm border border-highlight rounded-lg group hover:border-secondary transition-all">
+                <p class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-4">Total Orders</p>
+                <div class="text-4xl font-artistic text-primary group-hover:text-secondary transition-colors">@Model.TotalOrders</div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-2 bg-white shadow-sm border border-highlight rounded-lg overflow-hidden">
+                <div class="px-8 py-6 border-b border-highlight flex justify-between items-center">
+                    <h3 class="text-sm uppercase tracking-widest font-bold text-primary">Recent Orders</h3>
+                    <a asp-action="Orders" class="text-[10px] uppercase tracking-widest text-secondary hover:underline">View All</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-highlight text-[10px] uppercase tracking-widest font-bold text-gray-400">
+                                <th class="px-8 py-5">Order ID</th>
+                                <th class="px-8 py-5">Customer</th>
+                                <th class="px-8 py-5 text-right">Total</th>
+                                <th class="px-8 py-5 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-highlight">
+                            @foreach (var order in Model.RecentOrders)
+                            {
+                                <tr class="hover:bg-gray-50/50 transition-colors group">
+                                    <td class="px-8 py-4 text-sm font-bold text-primary">#@order.Id.ToString("D4")</td>
+                                    <td class="px-8 py-4 text-sm font-medium text-gray-600">@order.Customer?.FullName</td>
+                                    <td class="px-8 py-4 text-sm font-bold text-primary text-right">@order.TotalAmount.ToString("C")</td>
+                                    <td class="px-8 py-4 text-center">
+                                        <span class="text-[10px] px-3 py-1 rounded-full uppercase tracking-widest font-bold bg-secondary/20 text-secondary border border-secondary/30">
+                                            @order.Status
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.RecentOrders.Any())
+                            {
+                                <tr>
+                                    <td colspan="4" class="px-8 py-12 text-center text-gray-400 text-sm italic">No recent orders found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white shadow-sm border border-highlight rounded-lg p-8">
+                <h3 class="text-sm uppercase tracking-widest font-bold text-primary mb-8 border-b border-highlight pb-4">Quick Actions</h3>
+                <div class="space-y-4">
+                    <a asp-action="CreateArtwork" class="w-full flex items-center justify-between p-4 bg-background hover:bg-highlight transition-colors rounded group">
+                        <span class="text-xs uppercase tracking-widest font-medium">Add New Artwork</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                    </a>
+                    <a asp-action="CreateArtist" class="w-full flex items-center justify-between p-4 bg-background hover:bg-highlight transition-colors rounded group">
+                        <span class="text-xs uppercase tracking-widest font-medium">Add New Artist</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                        </svg>
+                    </a>
+                    <a asp-action="Artworks" class="w-full flex items-center justify-between p-4 bg-background hover:bg-highlight transition-colors rounded group">
+                        <span class="text-xs uppercase tracking-widest font-medium">Manage Categories</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,227 @@
+@model Artwork
+@{
+    ViewData["Title"] = "Add New Artwork";
+}
+
+<div class="flex h-screen bg-gray-50">
+    <!-- Admin Sidebar -->
+    <aside class="w-72 bg-primary text-white p-8 flex flex-col shadow-2xl z-10">
+        <div class="mb-12">
+            <h2 class="text-secondary font-artistic text-2xl tracking-[0.2em] uppercase">Gallery</h2>
+            <p class="text-[10px] text-gray-400 uppercase tracking-[0.3em] mt-1">Administration</p>
+        </div>
+        
+        <nav class="space-y-1 flex-1">
+            <a asp-action="Dashboard" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            
+            <a asp-action="Artworks" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-bold text-secondary bg-white/5 rounded-lg border-l-2 border-secondary transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Artworks</span>
+            </a>
+            
+            <a asp-action="Artists" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span>Artists</span>
+            </a>
+            
+            <a asp-action="Customers" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span>Customers</span>
+            </a>
+            
+            <a asp-action="Orders" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 group-hover:text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>Orders</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-8 border-t border-white/10">
+            <a asp-controller="Account" asp-action="Logout" class="flex items-center space-x-3 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-red-400 hover:text-red-300 hover:bg-red-500/5 rounded-lg transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-red-500/50 group-hover:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-12 bg-[#F8F9FA]">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex justify-between items-center mb-12">
+                <div>
+                    <h1 class="text-4xl font-artistic text-primary">Add New Artwork</h1>
+                    <p class="text-xs uppercase tracking-[0.3em] text-gray-400 mt-2">Create a new entry for your gallery</p>
+                </div>
+                <a asp-action="Artworks" class="group flex items-center space-x-2 text-xs uppercase tracking-widest text-gray-400 hover:text-primary transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>Back to Gallery</span>
+                </a>
+            </div>
+
+            <div class="bg-white shadow-2xl border border-highlight rounded-2xl overflow-hidden">
+                <form asp-action="CreateArtwork" method="post" enctype="multipart/form-data" class="divide-y divide-highlight">
+                    <div asp-validation-summary="ModelOnly" class="p-6 bg-red-50 text-red-500 text-xs"></div>
+
+                    <!-- Form Sections -->
+                    <div class="p-12 grid grid-cols-1 lg:grid-cols-2 gap-16">
+                        <!-- Left: Basic Info -->
+                        <div class="space-y-10">
+                            <h3 class="text-sm uppercase tracking-[0.2em] font-bold text-primary border-b border-highlight pb-4">General Information</h3>
+                            
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Artwork Title</label>
+                                <input asp-for="Title" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none" placeholder="e.g. Moonlight Over Indus" required />
+                                <span asp-validation-for="Title" class="text-red-500 text-[10px]"></span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-8">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Artist</label>
+                                    <select asp-for="ArtistId" asp-items="ViewBag.ArtistId" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none appearance-none">
+                                        <option value="">Select Artist</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Category</label>
+                                    <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none appearance-none">
+                                        <option value="">Select Category</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-8">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Technique</label>
+                                    <input asp-for="Technique" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none" placeholder="e.g. Oil on Canvas" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Dimensions</label>
+                                    <input asp-for="Dimensions" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none" placeholder="e.g. 120 x 90 cm" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-8">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Price (USD)</label>
+                                    <div class="relative">
+                                        <input asp-for="Price" type="number" step="0.01" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none pl-10" placeholder="0.00" required />
+                                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 pt-8">
+                                    <input asp-for="IsAuction" class="w-5 h-5 text-secondary focus:ring-secondary border-highlight rounded-lg transition-all cursor-pointer" />
+                                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400 cursor-pointer">Enable Auction</label>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2" id="auction-end-container" style="display: @(Model?.IsAuction == true ? "block" : "none")">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Auction End Date</label>
+                                <input asp-for="AuctionEndDate" type="datetime-local" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Right: Media & Description -->
+                        <div class="space-y-10">
+                            <h3 class="text-sm uppercase tracking-[0.2em] font-bold text-primary border-b border-highlight pb-4">Media & Story</h3>
+
+                            <div class="bg-gray-50 rounded-2xl p-8 border-2 border-dashed border-highlight hover:border-secondary transition-all group">
+                                <div class="space-y-6">
+                                    <div class="text-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-gray-300 group-hover:text-secondary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <p class="mt-4 text-[10px] uppercase tracking-widest font-bold text-gray-400">Artwork Image</p>
+                                    </div>
+
+                                    <div class="space-y-4">
+                                        <div class="relative">
+                                            <input type="file" name="imageFile" id="imageInput" class="hidden" accept="image/*" />
+                                            <label for="imageInput" class="flex items-center justify-center w-full px-4 py-3 bg-white border border-highlight text-[10px] uppercase tracking-widest font-bold text-primary rounded-xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm">
+                                                Choose Local File
+                                            </label>
+                                            <p id="fileNameDisplay" class="text-center text-[10px] text-secondary font-bold mt-2 hidden"></p>
+                                        </div>
+                                        
+                                        <div class="flex items-center space-x-4">
+                                            <div class="h-px bg-highlight flex-1"></div>
+                                            <span class="text-[10px] uppercase tracking-widest text-gray-300 font-bold">OR</span>
+                                            <div class="h-px bg-highlight flex-1"></div>
+                                        </div>
+
+                                        <div class="space-y-2">
+                                            <input asp-for="ImageUrl" class="w-full bg-white border border-highlight px-5 py-4 text-sm rounded-xl focus:border-secondary outline-none transition-all shadow-sm" placeholder="Paste remote image URL" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400">Description</label>
+                                <textarea asp-for="Description" rows="6" class="w-full bg-gray-50 border border-transparent focus:border-secondary focus:bg-white px-5 py-4 text-sm rounded-xl transition-all outline-none resize-none" placeholder="Tell the story behind this masterpiece..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Actions -->
+                    <div class="p-8 bg-gray-50 flex justify-between items-center">
+                        <div class="flex items-center space-x-2 text-[10px] uppercase tracking-widest text-gray-400 font-bold italic">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>All fields marked are recommended for better indexing</span>
+                        </div>
+                        <div class="flex space-x-6">
+                            <a asp-action="Artworks" class="px-8 py-4 text-xs uppercase tracking-widest text-gray-400 hover:text-primary transition-all font-bold">Discard</a>
+                            <button type="submit" class="bg-primary text-white px-12 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-secondary hover:text-primary transition-all duration-300 shadow-xl rounded-xl">
+                                Publish Artwork
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        // Toggle Auction Date
+        document.querySelector('input[name="IsAuction"]').addEventListener('change', function(e) {
+            const container = document.getElementById('auction-end-container');
+            if (e.target.checked) {
+                container.style.display = 'block';
+                container.classList.add('animate-fade-in');
+            } else {
+                container.style.display = 'none';
+            }
+        });
+
+        // Display selected file name
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            const display = document.getElementById('fileNameDisplay');
+            if (fileName) {
+                display.textContent = "Selected: " + fileName;
+                display.classList.remove('hidden');
+            } else {
+                display.classList.add('hidden');
+            }
+        });
+    </script>
+}

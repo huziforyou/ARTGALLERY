@@ -1,0 +1,84 @@
+@model Artwork
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<section class="py-24 bg-background min-h-screen">
+    <div class="container mx-auto px-6">
+        <h1 class="text-4xl font-artistic mb-12">Checkout</h1>
+
+        <div class="flex flex-col lg:flex-row gap-16">
+            <!-- Order Summary -->
+            <div class="w-full lg:w-1/2 space-y-8">
+                <div class="bg-white p-8 shadow-sm border border-highlight rounded-lg">
+                    <h3 class="text-xs uppercase tracking-widest font-bold text-primary mb-8 border-b border-highlight pb-4">Order Summary</h3>
+                    <div class="flex items-center space-x-6">
+                        <img src="@Model.ImageUrl" class="w-24 h-24 object-cover rounded shadow-sm" />
+                        <div>
+                            <h4 class="text-lg font-artistic">@Model.Title</h4>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest">Artist: @Model.Artist?.Name</p>
+                            <p class="text-md font-bold mt-2">@Model.Price.ToString("C")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 shadow-sm border border-highlight rounded-lg">
+                    <h3 class="text-xs uppercase tracking-widest font-bold text-primary mb-8 border-b border-highlight pb-4">Shipping Information</h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="First Name" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary" required />
+                            <input type="text" placeholder="Last Name" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary" required />
+                        </div>
+                        <input type="text" placeholder="Address" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary" required />
+                        <div class="grid grid-cols-3 gap-4">
+                            <input type="text" placeholder="City" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary" required />
+                            <input type="text" placeholder="State" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary" required />
+                            <input type="text" placeholder="ZIP" class="w-full bg-background border-none px-4 py-3 text-sm focus:ring-1 focus:ring-secondary" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="w-full lg:w-1/2">
+                <div class="bg-primary text-white p-12 shadow-2xl rounded-lg">
+                    <h3 class="text-xs uppercase tracking-widest font-bold text-secondary mb-8 border-b border-secondary/20 pb-4">Payment Method</h3>
+                    
+                    <form asp-action="ProcessPayment" method="post" class="space-y-8">
+                        <input type="hidden" name="artworkId" value="@Model.Id" />
+                        
+                        <div class="space-y-4">
+                            <label class="flex items-center space-x-4 p-4 border border-white/10 rounded cursor-pointer hover:bg-white/5 transition-all">
+                                <input type="radio" name="paymentMethod" value="Credit Card" checked class="w-4 h-4 text-secondary focus:ring-secondary bg-transparent border-white/20">
+                                <span class="text-sm font-medium">Credit Card</span>
+                            </label>
+                            <label class="flex items-center space-x-4 p-4 border border-white/10 rounded cursor-pointer hover:bg-white/5 transition-all">
+                                <input type="radio" name="paymentMethod" value="PayPal" class="w-4 h-4 text-secondary focus:ring-secondary bg-transparent border-white/20">
+                                <span class="text-sm font-medium">PayPal</span>
+                            </label>
+                        </div>
+
+                        <div class="space-y-4">
+                            <input type="text" placeholder="Card Number" class="w-full bg-white/5 border-white/10 px-4 py-3 text-sm focus:ring-1 focus:ring-secondary text-white" />
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="text" placeholder="MM/YY" class="w-full bg-white/5 border-white/10 px-4 py-3 text-sm focus:ring-1 focus:ring-secondary text-white" />
+                                <input type="text" placeholder="CVC" class="w-full bg-white/5 border-white/10 px-4 py-3 text-sm focus:ring-1 focus:ring-secondary text-white" />
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-white/10 flex justify-between items-center">
+                            <span class="text-gray-400 text-sm">Total to pay</span>
+                            <span class="text-2xl font-artistic text-secondary">@Model.Price.ToString("C")</span>
+                        </div>
+
+                        <button type="submit" class="w-full btn-gold text-primary font-bold py-5 uppercase text-xs tracking-[0.2em] shadow-lg hover:brightness-110 transition-all duration-300">
+                            Confirm and Pay
+                        </button>
+                    </form>
+                    
+                    <p class="text-[10px] text-gray-500 mt-8 text-center uppercase tracking-widest">Your payment is secured with 256-bit SSL encryption.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

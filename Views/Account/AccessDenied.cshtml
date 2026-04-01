@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<section class="min-h-[80vh] flex items-center justify-center py-20 bg-background">
+    <div class="max-w-md w-full bg-white p-12 shadow-2xl border border-highlight rounded-lg text-center">
+        <div class="mb-8 flex justify-center">
+            <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center text-red-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m0 0v2m0-2h2m-2 0H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="text-3xl font-artistic mb-4">Access Denied</h1>
+        <p class="text-sm text-gray-500 font-light mb-10 leading-relaxed uppercase tracking-widest">
+            You do not have permission to view this page. 
+            This area is restricted to specific user roles.
+        </p>
+
+        <div class="space-y-4">
+            <a asp-controller="Home" asp-action="Index" class="w-full block btn-primary text-white font-bold py-4 uppercase text-xs tracking-widest hover:bg-secondary hover:text-primary transition-all duration-300 shadow-lg">
+                Return to Gallery
+            </a>
+            <a asp-controller="Account" asp-action="Login" class="w-full block border border-primary text-primary font-bold py-4 uppercase text-xs tracking-widest hover:bg-primary hover:text-white transition-all duration-500">
+                Sign in with another account
+            </a>
+        </div>
+        
+        <p class="mt-12 text-[10px] text-gray-400 uppercase tracking-[0.3em]">Error Code: 403 Forbidden</p>
+    </div>
+</section>
